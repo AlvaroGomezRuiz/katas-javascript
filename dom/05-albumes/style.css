@@ -1,0 +1,74 @@
+/* Diseño mínimo: cabecera, rejilla de álbumes de una columna en móvil y adaptable al ancho de pantalla. */
+:root {
+  --fondo: #f5f5f4;
+  --superficie: #ffffff;
+  --texto: #1c1917;
+  --texto-suave: #57534e;
+  --borde: #d6d3d1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+.cabecera {
+  padding: 2rem 1rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.cabecera h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.contenido {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.lista-albumes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.album {
+  padding: 1rem;
+  font-weight: 500;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+}
+
+.pie {
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  text-align: center;
+  border-top: 1px solid var(--borde);
+}
+
+/* A partir de 600 px, dos columnas; a partir de 900 px, tres. */
+@media (min-width: 600px) {
+  .lista-albumes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .lista-albumes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
